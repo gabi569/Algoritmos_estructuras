@@ -1,0 +1,90 @@
+using System;
+using System.Collections.Generic;
+
+namespace GestionAlunmos
+{
+    struct Alumnos
+    {
+        public string nombreAlumnos;
+        public int notas;
+        public double promedio;
+    }
+
+    class program
+    {
+        static void Main(string[] args)
+        {
+            List<Alumnos> ListaAlumnos = new List<Alumnos>();
+            int opcion = 0;
+
+            while (opcion != 7)
+            {
+                Console.Clear();
+                Console.WriteLine("            SISTEMA DE GESTION DE ALUMNOS            ");
+                Console.WriteLine("1. Registrar nuevo alumno");
+                Console.WriteLine("2. Mostrar estudiantes registrados");
+                Console.WriteLine("3. Calcular el promedio de cada alumno");
+                Console.WriteLine("4. Buscar estudiante por nombre");
+                Console.WriteLine("5. Mostrar estudiantes con mayor notas al promedio de la clase");
+                Console.WriteLine("6. Mostrar mejor y peor nota");
+                Console.WriteLine("7. Salir del sistema");
+                Console.Write("Selecione una opcion (1-7): ");
+
+                try
+                {
+                    opcion = int.Parse(Console.ReadLine());
+                }
+                catch
+                {
+                    opcion = 0;
+                }
+
+                Console.Clear();
+
+                switch (opcion)
+                {
+                    case 1:
+                        Console.WriteLine("1. Registrar nuevo alumno");
+                        Console.WriteLine($"Escriba el nombre del nuevo alumno: ");
+                        Console.ReadLine();
+                        break;
+
+                    case 2:
+                        Console.WriteLine("2. Mostrar estudiantes registrados");
+                        break;
+
+                    case 3:
+                        Console.WriteLine("3. Calcular el promedio de cada alumno");
+                        break;
+
+                    case 4:
+                        Console.WriteLine("4. Buscar estudiante por nombre");
+                        break;
+
+                    case 5:
+                        Console.WriteLine("5. Mostrar estudiantes con mayor notas al promedio de la clase");
+                        break;
+
+                    case 6:
+                        Console.WriteLine("6. Mostrar mejor y peor nota");
+                        break;
+
+                    case 7:
+                        Console.WriteLine("7. Salir del sistema");
+                        break;
+
+                    default:
+                        Console.WriteLine(" opcion invalida. por favor, ingrese un numero del 1 al 7");
+                        break;
+                }
+
+                if (opcion != 7)
+                {
+                    Console.WriteLine("\nPresione cualquier tecla para volver al menu...");
+                    Console.ReadKey();
+                }
+            }
+        }
+
+    }
+}
