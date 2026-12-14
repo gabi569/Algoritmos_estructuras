@@ -1,0 +1,29 @@
+1.Burbuja (Bubble Sort):
+Recorre el arreglo repetidamente comparando elementos vecinos (arj[j] y arg[j + 1]) y los intercambia si estan en el orden incorrecto.
+En cada pasada, el valor más grande "flota" hasta su posición final a la derecha.
+
+ejemplo: pureba paso a paso con[1, 7, 3, 2, 0, 8]:
+Pasada 1:
+(1, 7) OK -> [1, 7, 3, 2, 0, 8]
+(7, 3) SWAP -> [1, 3, 7, 2, 0, 8]
+(7, 2) SWAP -> [1, 3, 2, 7, 0, 8]
+(7, 0) SWAP -> [1, 3, 2, 0, 7, 8]
+(7, 8) OK -> [1, 3, 2, 0, 7, 8](el 8 ya queda en su lugar)
+pasada 2:
+(1, 3) OK, (3, 2) SWAP -> [1, 2, 3, 0, 7, 8]
+(3, 0) SWAP -> [1, 2, 0, 3, 7, 8]
+(3, 7) OK -> [1, 2, 0, 3, 7, 8]
+pasada 3:
+(1, 2) OK, (2, 0) SWAP -> [1, 0, 2, 3, 7, 8]
+(2, 3) OK -> [1, 0, 2, 3, 7, 8]
+pasada 4:
+(1, 0) SWAP -> [0, 1, 2, 3, 7, 8]
+pasada 5: sin intercambios --> el arreglo esta ordenado: [0, 1, 2, 3, 7, 8].
+
+2.Inserción (Insertion Sort)
+Divide mentalmente el arreglo en una parte izquierda ordenada y otra por recorrer.Toma el siguiente elemento y desplaza hacia la derecha los 
+elementos mayores de la izquierda para insertarlo en su hueco exacto. Es muy rápido en listas pequeñas o casi ordenadas.
+
+3.Selección (Selection Sort):
+En cada posicion i (desde 0 hasta n-2), busca el valor minimo en el tramo sin ordenar (i hasta n-1) y lo intercambia con arg[i].Realiza como
+máximo n - 1 intercambios, pero siempre hace comparaciones cuadráticas incluso si ya está ordenado.
