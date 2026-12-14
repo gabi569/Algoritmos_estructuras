@@ -1,0 +1,159 @@
+using System;
+
+class SistemaEstudiantes
+{
+    const int MAX = 10;
+    const int CANT_NOTAS = 3;
+
+    static void Main()
+    {
+        string[] nombres = new string[MAX];
+        double[,] notas = new double[MAX, CANT_NOTAS];
+        int cantidad = 0;
+        int opcion;
+
+        do
+        {
+            Console.WriteLine("\n--- SISTEMA DE GESTION DE ESTUDIANTES ---");
+            Console.WriteLine("1. Registrar estudiante");
+            Console.WriteLine("2. Mostrar todos los estudiantes");
+            Console.WriteLine("3. Calcular promedio de cada alumno");
+            Console.WriteLine("4. Buscar estudiante por nombre");
+            Console.WriteLine("5. Mostrar estudiantes con promedio mayor al de la clase");
+            Console.WriteLine("6. Mostrar mejor y peor nota");
+            Console.WriteLine("7. Salir");
+            Console.Write("Seleccione una opcion: ");
+            int.TryParse(Console.ReadLine(), out opcion);
+
+            switch (opcion)
+            {
+                case 1:
+                    if (cantidad >= MAX)
+                    {
+                        Console.WriteLine("No se pueden registrar mas de 10 estudiantes.");
+                        break;
+                    }
+                    Console.Write("Nombre del estudiante: ");
+                    nombres[cantidad] = Console.ReadLine() ?? "";
+                    for (int j = 0; j < CANT_NOTAS; j++)
+                    {
+                        Console.Write($"Nota {j + 1}: ");
+                        double.TryParse(Console.ReadLine(), out notas[cantidad, j]);
+                    }
+                    cantidad++;
+                    Console.WriteLine("Estudiante registrado correctamente.");
+                    break;
+
+                case 2:
+                    if (cantidad == 0)
+                    {
+                        Console.WriteLine("Error: no hay estudiantes registrados todavia.");
+                    }
+                    else
+                    {
+                        for (int i = 0; i < cantidad; i++)
+                        {
+                            Console.Write($"{i + 1}. {nombres[i]} - Notas: ");
+                            for (int j = 0; j < CANT_NOTAS; j++)
+                                Console.Write($"{notas[i, j]} ");
+                            Console.WriteLine();
+                        }
+                    }
+                    break;
+
+                case 3:
+                    if (cantidad == 0)
+                    {
+                        Console.WriteLine("Error: no hay estudiantes registrados.");
+                    }
+                    else
+                    {
+                        for (int i = 0; i < cantidad; i++)
+                        {
+                            double prom = CalcularPromedioAlumno(notas, i);
+                            Console.WriteLine($"{nombres[i]} -> Promedio: {prom:F2}");
+                        }
+                    }
+                    break;
+
+                case 4:
+                    if (cantidad == 0)
+                    {
+                        Console.WriteLine("Error: no hay estudiantes registrados.");
+                        break;
+                    }
+                    Console.Write("Ingrese el nombre a buscar: ");
+                    string buscado = (Console.ReadLine() ?? "").Trim();
+                    bool encontrado = false;
+                    for (int i = 0; i < cantidad; i++)
+                    {
+                        if (nombres[i].Equals(buscado, StringComparison.OrdinalIgnoreCase))
+                        {
+                            Console.WriteLine($"Encontrado: {nombres[i]} | Promedio: {CalcularPromedioAlumno(notas, i):F2}");
+                            encontrado = true;
+                        }
+                    }
+                    if (!encontrado) Console.WriteLine("No se encontro ningun estudiante con ese nombre.");
+                    break;
+
+                case 5:
+                    if (cantidad == 0)
+                    {
+                        Console.WriteLine("Error: no hay estudiantes registrados.");
+                        break;
+                    }
+                    double sumaTotal = 0;
+                    for (int i = 0; i < cantidad; i++)
+                        for (int j = 0; j < CANT_NOTAS; j++)
+                            sumaTotal += notas[i, j];
+
+                    double promedioClase = sumaTotal / (cantidad * CANT_NOTAS);
+                    Console.WriteLine($"Promedio general de la clase: {promedioClase:F2}");
+                    Console.WriteLine("Estudiantes por encima del promedio de la clase:");
+                    for (int i = 0; i < cantidad; i++)
+                    {
+                        double promAlumno = CalcularPromedioAlumno(notas, i);
+                        if (promAlumno > promedioClase)
+                            Console.WriteLine($"- {nombres[i]} ({promAlumno:F2})");
+                    }
+                    break;
+
+                case 6:
+                    if (cantidad == 0)
+                    {
+                        Console.WriteLine("Error: no hay estudiantes registrados.");
+                        break;
+                    }
+                    double mejor = notas[0, 0];
+                    double peor = notas[0, 0];
+                    for (int i = 0; i < cantidad; i++)
+                    {
+                        for (int j = 0; j < CANT_NOTAS; j++)
+                        {
+                            if (notas[i, j] > mejor) mejor = notas[i, j];
+                            if (notas[i, j] < peor) peor = notas[i, j];
+                        }
+                    }
+                    Console.WriteLine($"Mejor nota: {mejor}");
+                    Console.WriteLine($"Peor nota: {peor}");
+                    break;
+
+                case 7:
+                    Console.WriteLine("Saliendo del sistema...");
+                    break;
+
+                default:
+                    Console.WriteLine("Opcion invalida.");
+                    break;
+            }
+        } while (opcion != 7);
+    }
+
+    static double CalcularPromedioAlumno(double[,] notas, int fila)
+    {
+        double suma = 0;
+        for (int j = 0; j < CANT_NOTAS; j++)
+            suma += notas[fila, j];
+        return suma / CANT_NOTAS;
+    }
+}
